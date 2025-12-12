@@ -1,0 +1,15 @@
+local Nghia5a2 = {Enabled = true}
+local Tween = game:GetService("TweenService")
+local Player = game.Players.LocalPlayer
+
+function AutoFarm() while Nghia5a2.Enabled do task.wait() end end
+function Teleport(pos) Tween:Create(Player.Character.HumanoidRootPart, TweenInfo.new(1), {CFrame = CFrame.new(pos)}):Play() end
+function CollectFruit() for _,v in pairs(workspace:GetChildren()) do if v:IsA("Tool") then firetouchinterest(Player.Character.HumanoidRootPart, v.Handle, 0) end end end
+function AutoSail() Player.Character.HumanoidRootPart.CFrame = game:GetService("Workspace").Boats["Brigantine"].VehicleSeat.CFrame end
+
+getgenv().Toggle = function() Nghia5a2.Enabled = not Nghia5a2.Enabled print("Nghĩa 5a2: " .. (Nghia5a2.Enabled and "ON" or "OFF")) end
+getgenv().Farm = function() coroutine.wrap(AutoFarm)() end
+getgenv().TP = function(pos) Teleport(pos) end
+getgenv().Sail = function() AutoSail() end
+
+Toggle() Farm()
